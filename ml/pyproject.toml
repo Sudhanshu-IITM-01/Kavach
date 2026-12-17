@@ -1,0 +1,40 @@
+[project]
+name = "raksha-ml"
+version = "0.1.0"
+description = "Raksha risk model: Adaption dataset generation, AutoScientist training, local serving, evaluation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "httpx>=0.28",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "zstandard>=0.26.0",
+]
+
+[dependency-groups]
+deploy = ["modal>=1.0", "python-dotenv>=1.0"]
+serve = ["fastapi>=0.115", "uvicorn>=0.32", "torch>=2.5", "transformers>=4.57", "peft>=0.13"]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "fastapi>=0.115",
+    "httpx>=0.29.0",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Dataset prompts are sent verbatim; wrapping would change the text Adaption receives.
+"generate_dataset.py" = ["E501"]
