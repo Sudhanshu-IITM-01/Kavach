@@ -1,0 +1,35 @@
+/* Warm Daylight Command design tokens. The only place raw colour values live. */
+@theme static {
+  --color-ink-950: #f4f2ec;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #f7f5f0;
+  --color-ink-800: #eae6dc;
+  --color-line-700: #e1dbd0;
+  --color-obsidian-950: #11181c;
+  --color-obsidian-900: #182328;
+  --color-dusk-teal-700: #0c4a48;
+  --color-dusk-teal-500: #147a73;
+  --color-haze-400: #e7b593;
+  --color-ember-600: #b34214;
+  --color-ember-500: #d95a22;
+  --color-ember-300: #ee8852;
+  --color-text-100: #14171a;
+  --color-text-300: #464c53;
+  --color-text-500: #6c737b;
+  --color-safe-500: #15803d;
+  --color-warn-500: #b45309;
+  --color-danger-500: #c82829;
+  --color-info-500: #0f766e;
+
+  --radius-xs: 12px;
+
+  --font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-noto-devanagari), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-regional: var(--font-noto-devanagari), var(--font-inter), sans-serif;
+}
+
+:root {
+  --dusk-gradient: linear-gradient(155deg, #fff6ee 0%, #f7e4d4 38%, #e1f1ee 78%, #eff7f6 100%);
+  --grain-opacity: 0.02;
+}

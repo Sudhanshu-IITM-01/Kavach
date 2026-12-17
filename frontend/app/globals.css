@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/auth.css";
+@import "../styles/dash.css";
+@import "../styles/shield.css";
+@import "../styles/landing.css";
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-ink-950);
+  color: var(--color-text-100);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Warm daylight fintech surface wash, subtle texture on top. */
+.bg-dusk {
+  background: var(--dusk-gradient);
+  position: relative;
+  isolation: isolate;
+}
+.bg-dusk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/grain.png");
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.font-display {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember-500);
+  outline-offset: 2px;
+}
+
+/* Keep browser autofill inside the warm light theme instead of Chrome's blue fill. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text-100);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-ink-850) inset;
+  caret-color: var(--color-text-100);
+  transition: background-color 9999s ease-out 0s;
+}

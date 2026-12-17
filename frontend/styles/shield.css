@@ -1,0 +1,328 @@
+/* Scam Shield: the call studio, the record button with its live meter, and the verdict gauge (tokens only). */
+@layer components {
+  .shield-studio {
+    background:
+      radial-gradient(90% 60% at 100% 0%, color-mix(in oklab, var(--color-dusk-teal-500) 11%, transparent), transparent 65%),
+      var(--color-ink-900);
+  }
+
+  .shield-step {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-ember-600);
+    border: 1px solid color-mix(in oklab, var(--color-ember-500) 40%, transparent);
+    background: color-mix(in oklab, var(--color-ember-500) 10%, var(--color-ink-900));
+  }
+
+  .shield-member {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.95rem 0.4rem 0.45rem;
+    border-radius: 9999px;
+    background: var(--color-ink-900);
+    border: 1px solid var(--color-line-700);
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+  .shield-member:hover { border-color: var(--color-text-500); background: var(--color-ink-850); }
+  .shield-member-on,
+  .shield-member-on:hover {
+    border-color: var(--color-ember-500);
+    background: color-mix(in oklab, var(--color-ember-500) 10%, var(--color-ink-900));
+    box-shadow: 0 6px 16px -10px color-mix(in oklab, var(--color-ember-600) 35%, transparent);
+  }
+
+  /* The big record button: two soft rings breathe around it; while recording it turns danger red and pulses. */
+  .shield-mic {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 9999px;
+    color: var(--color-ink-900);
+    background: radial-gradient(circle at 35% 30%, var(--color-ember-500), var(--color-ember-600));
+    box-shadow: 0 16px 36px -12px color-mix(in oklab, var(--color-ember-600) 55%, transparent);
+    transition: scale 160ms ease, background 240ms ease;
+  }
+  .shield-mic:hover { scale: 1.04; }
+  .shield-mic:active { scale: 0.96; }
+  .shield-mic:disabled { opacity: 0.5; cursor: not-allowed; scale: 1; }
+  .shield-mic-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid color-mix(in oklab, var(--color-ember-300) 60%, transparent);
+    animation: shield-ring 2.8s ease-out infinite;
+    pointer-events: none;
+  }
+  .shield-mic-ring + .shield-mic-ring { animation-delay: 1.4s; }
+  .shield-mic-on {
+    color: var(--color-ink-900);
+    background: radial-gradient(circle at 35% 30%, var(--color-danger-500), color-mix(in oklab, var(--color-danger-500) 80%, var(--color-text-100)));
+    box-shadow: 0 16px 36px -12px color-mix(in oklab, var(--color-danger-500) 60%, transparent);
+  }
+  .shield-mic-on .shield-mic-ring { border-color: color-mix(in oklab, var(--color-danger-500) 70%, transparent); animation-duration: 1.4s; }
+  @keyframes shield-ring {
+    from { opacity: 0.9; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.6); }
+  }
+
+  .shield-level {
+    display: block;
+    width: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(to top, var(--color-ember-600), var(--color-ember-300));
+    transition: height 90ms linear;
+  }
+
+  .shield-dots { display: inline-flex; gap: 3px; }
+  .shield-dots i {
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: currentColor;
+    animation: shield-dot 900ms ease-in-out infinite;
+  }
+  .shield-dots i:nth-child(2) { animation-delay: 150ms; }
+  .shield-dots i:nth-child(3) { animation-delay: 300ms; }
+  @keyframes shield-dot { 50% { transform: translateY(-4px); opacity: 0.5; } }
+
+  .shield-row {
+    border-radius: 1rem;
+    padding: 0.35rem 0.5rem;
+    margin: -0.35rem -0.5rem;
+    transition: background-color 180ms ease, translate 180ms ease;
+  }
+  .shield-row:hover {
+    background: var(--color-ink-850);
+    translate: 3px 0;
+  }
+
+  /* Verdict: a tinted card and a ring that fills to the scam risk. */
+  .verdict-scam { --verdict: var(--color-danger-500); }
+  .verdict-suspicious { --verdict: var(--color-warn-500); }
+  .verdict-safe { --verdict: var(--color-safe-500); }
+  .verdict-card {
+    background: radial-gradient(85% 120% at 100% 50%, color-mix(in oklab, var(--verdict) 14%, transparent), transparent 70%),
+      var(--color-ink-900);
+    box-shadow: 0 18px 36px -22px color-mix(in oklab, var(--verdict) 45%, transparent);
+  }
+  .verdict-ring {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 6.5rem;
+    height: 6.5rem;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, var(--color-ink-900) 77%, transparent 78%),
+      conic-gradient(var(--verdict) calc(var(--risk) * 1%), color-mix(in oklab, var(--color-text-100) 10%, transparent) 0);
+    animation: dash-in 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both 150ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shield-mic-ring, .shield-dots i, .verdict-ring { animation: none; }
+    .shield-mic, .shield-level, .shield-row, .shield-member { transition: none; }
+  }
+}
+
+/* Cover: peril badges, quote facts, the status filter and the demo weather lab. */
+@layer components {
+  .quote-peril {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    color: var(--color-ember-600);
+    background: color-mix(in oklab, var(--color-ember-500) 12%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-ember-500) 28%, transparent);
+  }
+  .quote-card {
+    background: radial-gradient(85% 90% at 100% 0%, color-mix(in oklab, var(--color-ember-300) 18%, transparent), transparent 65%),
+      var(--color-ink-900);
+  }
+  .quote-refused { background: var(--color-ink-900); }
+  .quote-refused .quote-peril { color: var(--color-danger-500); background: color-mix(in oklab, var(--color-danger-500) 10%, transparent); }
+  .quote-fact {
+    padding: 0.85rem 1rem;
+    border-radius: 1rem;
+    background: var(--color-ink-850);
+    border: 1px solid var(--color-line-700);
+  }
+
+  .cover-filter-on,
+  .cover-filter-on:hover {
+    color: var(--color-ink-900);
+    background: var(--color-ember-500);
+    border-color: var(--color-ember-500);
+  }
+
+  .demo-lab {
+    background:
+      radial-gradient(90% 80% at 0% 100%, color-mix(in oklab, var(--color-info-500) 11%, transparent), transparent 65%),
+      var(--color-ink-900);
+  }
+  .demo-peril {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.8rem 0.5rem;
+    border-radius: 1rem;
+    background: var(--color-ink-850);
+    color: var(--color-text-300);
+    border: 1px solid var(--color-line-700);
+    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, translate 180ms ease;
+  }
+  .demo-peril:hover { color: var(--color-text-100); translate: 0 -1px; }
+  .demo-peril-on,
+  .demo-peril-on:hover {
+    color: var(--color-info-500);
+    font-weight: 600;
+    border-color: var(--color-info-500);
+    background: color-mix(in oklab, var(--color-info-500) 12%, var(--color-ink-900));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-peril { transition: none; }
+  }
+}
+
+/* Wallet: a high-contrast dark obsidian-teal fintech card paired with crisp transaction badges. */
+@layer components {
+  .wallet-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 15.5rem;
+    border-radius: 1.5rem;
+    color: var(--color-ink-900);
+    background: linear-gradient(
+      135deg,
+      var(--color-obsidian-950) 0%,
+      var(--color-dusk-teal-700) 62%,
+      color-mix(in oklab, var(--color-ember-500) 34%, var(--color-obsidian-900)) 100%
+    );
+    border: 1px solid color-mix(in oklab, var(--color-dusk-teal-500) 40%, var(--color-obsidian-900));
+    box-shadow: 0 24px 48px -22px color-mix(in oklab, var(--color-obsidian-950) 62%, transparent);
+  }
+  .wallet-waves {
+    position: absolute;
+    inset: auto -45% -35% -45%;
+    height: 75%;
+    background:
+      radial-gradient(55% 50% at 25% 100%, color-mix(in oklab, var(--color-dusk-teal-500) 35%, transparent), transparent 70%),
+      radial-gradient(50% 45% at 78% 100%, color-mix(in oklab, var(--color-ember-500) 32%, transparent), transparent 70%);
+    animation: wallet-drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes wallet-drift {
+    from { transform: translateX(-6%); }
+    to { transform: translateX(6%); }
+  }
+  .wallet-amount {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 1.25rem;
+    background: var(--color-ink-850);
+    border: 1px solid var(--color-line-700);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+  .wallet-amount:focus-within {
+    border-color: var(--color-ember-500);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ember-500) 14%, transparent);
+  }
+  .wallet-tx { display: grid; place-items: center; flex: none; width: 2.35rem; height: 2.35rem; border-radius: 9999px; }
+  .wallet-tx-in { color: var(--color-safe-500); background: color-mix(in oklab, var(--color-safe-500) 12%, transparent); }
+  .wallet-tx-out { color: var(--color-ember-600); background: color-mix(in oklab, var(--color-ember-500) 12%, transparent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wallet-waves { animation: none; }
+    .wallet-amount { transition: none; }
+  }
+}
+
+/* Family: one card with a dashed badge, an inset add-member panel with a live avatar preview, and member rows. */
+@layer components {
+  .family-preview {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1rem;
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-text-100) 8%, transparent);
+    transition: background 300ms ease;
+  }
+  .family-badge {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 9999px;
+    color: var(--color-ember-600);
+    background: color-mix(in oklab, var(--color-ember-500) 10%, transparent);
+    outline: 1px dashed color-mix(in oklab, var(--color-ember-500) 45%, transparent);
+    outline-offset: 4px;
+  }
+  .family-divider { border: 0; border-top: 1px dashed var(--color-line-700); }
+  .family-inset {
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+    background: var(--color-ink-850);
+    border: 1px solid var(--color-line-700);
+  }
+  .family-row { padding: 0.6rem 0.5rem; border-radius: 1rem; transition: background-color 180ms ease; }
+  .family-row:hover { background: var(--color-ink-850); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .family-preview, .family-row { transition: none; }
+  }
+}
+
+/* Info page: topic links, term rows and notes. */
+@layer components {
+  .info-toc {
+    display: block;
+    padding: 0.4rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    color: var(--color-text-300);
+    border: 1px solid var(--color-line-700);
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .info-toc:hover { color: var(--color-ember-600); border-color: var(--color-ember-500); }
+  .info-toc[aria-current="location"] {
+    color: var(--color-ember-600);
+    font-weight: 600;
+    border-color: var(--color-ember-500);
+    background: color-mix(in oklab, var(--color-ember-500) 10%, transparent);
+  }
+  @media (min-width: 64rem) {
+    .info-toc-list { border-left: 1px solid var(--color-line-700); }
+    .info-toc {
+      margin-left: -1px;
+      padding: 0.45rem 0.9rem;
+      border: 0;
+      border-left: 2px solid transparent;
+      border-radius: 0;
+    }
+    .info-toc:hover { border-left-color: color-mix(in oklab, var(--color-ember-500) 50%, transparent); }
+    .info-toc[aria-current="location"] { border-left-color: var(--color-ember-500); background: transparent; }
+  }
+  .info-toc-rail { top: calc(var(--topbar-h, 7rem) + 2rem); }
+  .info-term { padding: 0.6rem 0.9rem; border-radius: 0.9rem; background: var(--color-ink-850); }
+  .info-note {
+    padding: 0.8rem 1rem;
+    border-radius: 0.9rem;
+    border-left: 3px solid var(--color-ember-500);
+    background: color-mix(in oklab, var(--color-ember-500) 8%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) { .info-toc { transition: none; } }
+}

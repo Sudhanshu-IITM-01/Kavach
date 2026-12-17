@@ -1,0 +1,228 @@
+/* Login and signup: the liquid welcome panel (components/auth/LiquidPanel.tsx). Colours only through tokens. */
+
+/* "The signup page is showing." Next keeps the previous page in the DOM with an inline display:none, so hidden
+   pages must not count. Used as `signup-side:` in class names and as the selector below. */
+@custom-variant signup-side (.group\/auth:has([data-auth="signup"]:not([style*="display: none"])) &);
+.bg-dusk-strip {
+  background-image: var(--dusk-gradient);
+  background-repeat: no-repeat;
+}
+
+/* Tailwind's translate-x-* sets the CSS `translate` property (not `transform`), so that is what animates. */
+.auth-strip {
+  transition: translate 760ms cubic-bezier(0.77, 0, 0.18, 1);
+  will-change: translate;
+}
+
+/* Film grain over each side's welcome content, like the app's hero. */
+.auth-brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/grain.png");
+  opacity: var(--grain-opacity);
+}
+
+/* Each side has its own welcome content: the old one fades out at once, the new one rises in after the wave. */
+.auth-brand {
+  transition: opacity 240ms ease, transform 520ms ease;
+}
+[data-brand="signup"],
+.group\/auth:has([data-auth="signup"]:not([style*="display: none"])) [data-brand="login"] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition-delay: 0ms;
+}
+.group\/auth:has([data-auth="signup"]:not([style*="display: none"])) [data-brand="signup"],
+[data-brand="login"] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 420ms, 520ms;
+  transition-delay: 640ms;
+}
+
+/* A glowing ember sun and a teal moon that drift slowly. */
+.auth-orb {
+  border-radius: 9999px;
+  animation: auth-float 9s ease-in-out infinite;
+}
+.auth-orb-sun {
+  background: radial-gradient(circle at 32% 28%, var(--color-ember-300) 0%, var(--color-ember-500) 36%,
+      var(--color-ember-600) 66%, var(--color-ink-900) 100%);
+  box-shadow: 0 0 70px color-mix(in oklab, var(--color-ember-500) 45%, transparent),
+    inset -14px -20px 40px color-mix(in oklab, var(--color-ink-950) 55%, transparent);
+}
+.auth-orb-moon {
+  background: radial-gradient(circle at 35% 30%, var(--color-text-300) 0%, var(--color-dusk-teal-500) 45%,
+      var(--color-dusk-teal-700) 100%);
+  box-shadow: 0 0 30px color-mix(in oklab, var(--color-info-500) 40%, transparent);
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+@keyframes auth-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-6px, -14px, 0); }
+}
+
+/* The moving warm daylight sky behind the card (components/auth/AuthBackdrop.tsx). */
+.auth-sky {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-dusk-teal-500) 12%, var(--color-ink-950)) 0%,
+      var(--color-ink-950) 55%, color-mix(in oklab, var(--color-haze-400) 18%, var(--color-ink-950)) 100%);
+}
+
+/* Large soft colour clouds that drift and breathe, each on its own long cycle so the mix never repeats quickly. */
+.auth-cloud {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.auth-cloud-ember {
+  width: 46vmax; height: 46vmax; left: -12vmax; top: -10vmax;
+  background: var(--color-ember-300); opacity: 0.24;
+  animation: auth-drift-a 26s ease-in-out infinite alternate;
+}
+.auth-cloud-haze {
+  width: 38vmax; height: 38vmax; right: -8vmax; top: 6vmax;
+  background: var(--color-haze-400); opacity: 0.26;
+  animation: auth-drift-b 32s ease-in-out infinite alternate;
+}
+.auth-cloud-teal {
+  width: 52vmax; height: 52vmax; right: -16vmax; bottom: -22vmax;
+  background: var(--color-dusk-teal-500); opacity: 0.18;
+  animation: auth-drift-c 38s ease-in-out infinite alternate;
+}
+.auth-cloud-glow {
+  width: 30vmax; height: 30vmax; left: 30vmax; bottom: -14vmax;
+  background: var(--color-ember-300); opacity: 0.2;
+  animation: auth-drift-b 22s ease-in-out -8s infinite alternate-reverse;
+}
+@keyframes auth-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(14vmax, 8vmax, 0) scale(1.15); }
+  100% { transform: translate3d(6vmax, 18vmax, 0) scale(0.95); }
+}
+@keyframes auth-drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-12vmax, 10vmax, 0) scale(1.2); }
+  100% { transform: translate3d(-4vmax, -6vmax, 0) scale(0.9); }
+}
+@keyframes auth-drift-c {
+  0% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-16vmax, -10vmax, 0) scale(0.9); }
+  100% { transform: translate3d(-6vmax, -2vmax, 0) scale(1.1); }
+}
+
+/* Embers rising from the dunes and fading out, like sparks over a fire at dusk. */
+.auth-ember {
+  position: absolute;
+  bottom: -2vh;
+  border-radius: 9999px;
+  background: var(--color-ember-300);
+  box-shadow: 0 0 8px 2px color-mix(in oklab, var(--color-ember-500) 70%, transparent);
+  opacity: 0;
+  animation-name: auth-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes auth-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 0.9; }
+  50% { transform: translate3d(18px, -50vh, 0); }
+  80% { opacity: 0.5; }
+  100% { transform: translate3d(-12px, -105vh, 0); opacity: 0; }
+}
+
+/* Waves: each layer holds two copies of a seamless tile (components/auth/waves.ts). The inner .auth-flow slides
+   sideways by one tile forever; the outer layer rises and falls, so the layers roll past each other. */
+.auth-sea,
+.auth-ribbon {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  animation: auth-bob ease-in-out infinite alternate;
+}
+.auth-flow {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  animation: auth-slide linear infinite;
+}
+.auth-flow svg { width: 50%; height: 100%; }
+@keyframes auth-bob {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -2.2vh, 0); }
+}
+
+/* The sea, back to front: deeper colours behind, lighter and faster in front. Each layer reaches below the screen
+   so its bottom edge never shows while it rises and falls. */
+.auth-sea-back { bottom: -6vh; height: 46vh; animation-duration: 9s; }
+.auth-sea-back path { fill: color-mix(in oklab, var(--color-dusk-teal-500) 14%, transparent); }
+.auth-sea-back .auth-flow { animation-duration: 46s; }
+.auth-sea-mid { bottom: -8vh; height: 37vh; animation-duration: 7s; animation-delay: -3s; }
+.auth-sea-mid path { fill: color-mix(in oklab, var(--color-ember-500) 12%, transparent); }
+.auth-sea-mid .auth-flow { animation-duration: 31s; animation-direction: reverse; }
+.auth-sea-front { bottom: -10vh; height: 29vh; animation-duration: 6s; animation-delay: -1.5s; }
+.auth-sea-front path { fill: color-mix(in oklab, var(--color-haze-400) 18%, transparent); }
+.auth-sea-front .auth-flow { animation-duration: 21s; }
+
+/* Thin glowing wind ribbons across the upper sky. */
+.auth-ribbon path { fill: none; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.auth-ribbon-a { top: 14vh; height: 16vh; animation-duration: 11s; }
+.auth-ribbon-a path { stroke: color-mix(in oklab, var(--color-ember-300) 45%, transparent); }
+.auth-ribbon-a .auth-flow { animation-duration: 34s; }
+.auth-ribbon-b { top: 24vh; height: 12vh; animation-duration: 8s; animation-delay: -4s; }
+.auth-ribbon-b path { stroke: color-mix(in oklab, var(--color-haze-400) 40%, transparent); }
+.auth-ribbon-b .auth-flow { animation-duration: 26s; animation-direction: reverse; }
+.auth-ribbon-c { top: 34vh; height: 10vh; animation-duration: 13s; animation-delay: -6s; }
+.auth-ribbon-c path { stroke: color-mix(in oklab, var(--color-text-300) 22%, transparent); }
+.auth-ribbon-c .auth-flow { animation-duration: 40s; }
+
+/* The dark shore in front of the sea, sliding slowly. Two copies of the same seamless dune. */
+.auth-dunes {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: 200%;
+  animation: auth-slide linear infinite;
+}
+.auth-dunes svg { width: 50%; height: 100%; }
+.auth-dunes-front { height: 9vh; animation-duration: 55s; animation-direction: reverse; }
+.auth-dunes-front path { fill: var(--color-ink-950); }
+@keyframes auth-slide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.auth-sky-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("/grain.png");
+  opacity: var(--grain-opacity);
+}
+
+/* Each form rises in after the wave. */
+.auth-enter {
+  animation: auth-enter 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 260ms both;
+}
+@keyframes auth-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* A wrong PIN gives the message a small shake. */
+.auth-shake {
+  animation: auth-shake 420ms ease-in-out;
+}
+@keyframes auth-shake {
+  0%, 100% { transform: none; }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-strip, .auth-brand { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+  .auth-orb, .auth-enter, .auth-shake, .auth-cloud, .auth-dunes, .auth-sea, .auth-ribbon, .auth-flow { animation: none; }
+  .auth-ember { display: none; }
+}

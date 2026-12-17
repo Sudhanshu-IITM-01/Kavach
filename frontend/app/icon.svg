@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Kavach">
+  <defs>
+    <linearGradient id="kv-g" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#ee8852"/>
+      <stop offset="0.52" stop-color="#d95a22"/>
+      <stop offset="1" stop-color="#b34214"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#kv-g)" d="M64 8 L107 21.5 C110 22.5 112 25 112 28.5 V58 C112 89.5 92 110 64 121 C36 110 16 89.5 16 58 V28.5 C16 25 18 22.5 21 21.5 Z"/>
+  <path fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" d="M64 12 L104 24.5 C106.5 25.3 108 27 108 29.5 V58 C108 87 90 106 64 116.5 C38 106 20 87 20 58 V29.5 C20 27 21.5 25.3 24 24.5 Z"/>
+  <rect x="40" y="36" width="11" height="50" rx="5.5" fill="#ffffff"/>
+  <path fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M79 41 L58 61 L79 81"/>
+  <circle cx="84" cy="61" r="5" fill="#ffffff" fill-opacity="0.92"/>
+</svg>
