@@ -1,0 +1,61 @@
+{
+  "_note": "Weather Cover and Scam-Loss Cover pricing, derived from 26 years of Open-Meteo archive data (scripts/pricing_backtest.py, results in pricing_backtest.json). Weekly premium % of cover = base_weekly_rate_pct x season_factor[month] (x exposed_occupation_factor), never below min_weekly_rate_pct. Base rates pay claims at a 65% loss ratio. Triggers are calibrated so the archive pays for Phailin, Titli, Fani, Amphan and Yaas.",
+  "districts": {
+    "New Delhi":      {"lat": 28.61, "lon": 77.21},
+    "North West Delhi": {"lat": 28.75, "lon": 77.12},
+    "South Delhi":    {"lat": 28.53, "lon": 77.21},
+    "East Delhi":     {"lat": 28.65, "lon": 77.29},
+    "West Delhi":     {"lat": 28.66, "lon": 77.10},
+    "Gurugram":       {"lat": 28.46, "lon": 77.03},
+    "Noida":          {"lat": 28.54, "lon": 77.39},
+    "Ghaziabad":      {"lat": 28.67, "lon": 77.45},
+    "Faridabad":      {"lat": 28.41, "lon": 77.32},
+    "Puri":          {"lat": 19.81, "lon": 85.83},
+    "Balasore":      {"lat": 21.49, "lon": 86.93},
+    "Bhadrak":       {"lat": 21.06, "lon": 86.50},
+    "Kendrapara":    {"lat": 20.50, "lon": 86.42},
+    "Jagatsinghpur": {"lat": 20.26, "lon": 86.17},
+    "Ganjam":        {"lat": 19.39, "lon": 84.88},
+    "Cuttack":       {"lat": 20.46, "lon": 85.88},
+    "Khordha":       {"lat": 20.18, "lon": 85.62},
+    "Mayurbhanj":    {"lat": 21.94, "lon": 86.73},
+    "Kalahandi":     {"lat": 19.91, "lon": 83.17}
+  },
+  "base_weekly_rate_pct": {
+    "New Delhi":        {"severe_aqi": 1.4, "heavy_rain": 0.85, "heatwave": 1.65},
+    "North West Delhi": {"severe_aqi": 1.5, "heavy_rain": 0.85, "heatwave": 1.75},
+    "South Delhi":      {"severe_aqi": 1.35, "heavy_rain": 0.85, "heatwave": 1.6},
+    "East Delhi":       {"severe_aqi": 1.55, "heavy_rain": 0.9,  "heatwave": 1.7},
+    "West Delhi":       {"severe_aqi": 1.5, "heavy_rain": 0.85, "heatwave": 1.7},
+    "Gurugram":         {"severe_aqi": 1.45, "heavy_rain": 0.95, "heatwave": 1.7},
+    "Noida":            {"severe_aqi": 1.5, "heavy_rain": 0.9,  "heatwave": 1.65},
+    "Ghaziabad":        {"severe_aqi": 1.55, "heavy_rain": 0.9,  "heatwave": 1.7},
+    "Faridabad":        {"severe_aqi": 1.45, "heavy_rain": 0.85, "heatwave": 1.65},
+    "Puri":         {"cyclone": 0.45,  "heavy_rain": 0.91,  "heatwave": 0.11},
+    "Balasore":     {"cyclone": 0.57,  "heavy_rain": 1.7,   "heatwave": 0.34},
+    "Bhadrak":      {"cyclone": 0.34,  "heavy_rain": 0.91,  "heatwave": 1.93},
+    "Kendrapara":   {"cyclone": 0.79,  "heavy_rain": 0.68,  "heatwave": 0.57},
+    "Jagatsinghpur": {"cyclone": 0.34,  "heavy_rain": 1.36,  "heatwave": 0.45},
+    "Ganjam":       {"cyclone": 0.34,  "heavy_rain": 1.47,  "heatwave": 0.11},
+    "Cuttack":      {"cyclone": 0.34,  "heavy_rain": 0.91,  "heatwave": 1.93},
+    "Khordha":      {"cyclone": 0.34,  "heavy_rain": 0.91,  "heatwave": 0.91},
+    "Mayurbhanj":   {"cyclone": 0.45,  "heavy_rain": 1.02,  "heatwave": 4.31},
+    "Kalahandi":    {"cyclone": 0.45,  "heavy_rain": 2.15,  "heatwave": 7.14}
+  },
+  "season_factor": {
+    "severe_aqi": [0.9, 0.4, 0.1, 0.2, 0.4, 0.2, 0.0, 0.0, 0.3, 1.4, 3.2, 2.8],
+    "cyclone":    [0.0, 0.0, 0.0, 2.8, 4.6, 0.0, 0.6, 0.0, 0.0, 3.4, 0.6, 0.0],
+    "heavy_rain": [0.0, 0.0, 0.0, 0.7, 0.9, 2.2, 3.3, 2.7, 0.8, 0.4, 0.5, 0.4],
+    "heatwave":   [0.0, 0.0, 0.6, 3.9, 5.0, 2.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  },
+  "min_weekly_rate_pct": 0.1,
+  "exposed_occupation_keywords": ["fisher", "boat", "farm", "cultivat", "construction", "mason", "vendor", "labour", "laborer", "driver"],
+  "exposed_occupation_factor": 1.2,
+  "triggers": {
+    "severe_aqi": {"field": "aqi",                "threshold": 400,   "unit": "AQI"},
+    "cyclone":    {"field": "wind_gusts_10m_max", "threshold": 85,    "unit": "km/h"},
+    "heavy_rain": {"field": "precipitation_sum",  "threshold": 115.6, "unit": "mm"},
+    "heatwave":   {"field": "temperature_2m_max", "threshold": 42,    "unit": "°C"}
+  },
+  "scam_loss": {"weekly_rate_pct": 0.5, "max_coverage": 25000}
+}

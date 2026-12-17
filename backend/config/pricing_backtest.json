@@ -1,0 +1,283 @@
+{
+  "period": "2000-01-01..2025-12-31",
+  "source": "Open-Meteo archive (ERA5)",
+  "target_loss_ratio": 0.65,
+  "base_weekly_rate_pct": {
+    "Puri": {
+      "cyclone": 0.45,
+      "heavy_rain": 0.91,
+      "heatwave": 0.11
+    },
+    "Balasore": {
+      "cyclone": 0.57,
+      "heavy_rain": 1.7,
+      "heatwave": 0.34
+    },
+    "Bhadrak": {
+      "cyclone": 0.34,
+      "heavy_rain": 0.91,
+      "heatwave": 1.93
+    },
+    "Kendrapara": {
+      "cyclone": 0.79,
+      "heavy_rain": 0.68,
+      "heatwave": 0.57
+    },
+    "Jagatsinghpur": {
+      "cyclone": 0.34,
+      "heavy_rain": 1.36,
+      "heatwave": 0.45
+    },
+    "Ganjam": {
+      "cyclone": 0.34,
+      "heavy_rain": 1.47,
+      "heatwave": 0.11
+    },
+    "Cuttack": {
+      "cyclone": 0.34,
+      "heavy_rain": 0.91,
+      "heatwave": 1.93
+    },
+    "Khordha": {
+      "cyclone": 0.34,
+      "heavy_rain": 0.91,
+      "heatwave": 0.91
+    },
+    "Mayurbhanj": {
+      "cyclone": 0.45,
+      "heavy_rain": 1.02,
+      "heatwave": 4.31
+    },
+    "Kalahandi": {
+      "cyclone": 0.45,
+      "heavy_rain": 2.15,
+      "heatwave": 7.14
+    }
+  },
+  "season_factor": {
+    "cyclone": [
+      0.0,
+      0.0,
+      0.0,
+      2.8,
+      4.6,
+      0.0,
+      0.6,
+      0.0,
+      0.0,
+      3.4,
+      0.6,
+      0.0
+    ],
+    "heavy_rain": [
+      0.0,
+      0.0,
+      0.0,
+      0.7,
+      0.9,
+      2.2,
+      3.3,
+      2.7,
+      0.8,
+      0.4,
+      0.5,
+      0.4
+    ],
+    "heatwave": [
+      0.0,
+      0.0,
+      0.6,
+      3.9,
+      5.0,
+      2.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "trigger_weeks": {
+    "Puri": {
+      "cyclone": 4,
+      "heavy_rain": 8,
+      "heatwave": 1
+    },
+    "Balasore": {
+      "cyclone": 5,
+      "heavy_rain": 15,
+      "heatwave": 3
+    },
+    "Bhadrak": {
+      "cyclone": 3,
+      "heavy_rain": 8,
+      "heatwave": 17
+    },
+    "Kendrapara": {
+      "cyclone": 7,
+      "heavy_rain": 6,
+      "heatwave": 5
+    },
+    "Jagatsinghpur": {
+      "cyclone": 3,
+      "heavy_rain": 12,
+      "heatwave": 4
+    },
+    "Ganjam": {
+      "cyclone": 3,
+      "heavy_rain": 13,
+      "heatwave": 1
+    },
+    "Cuttack": {
+      "cyclone": 3,
+      "heavy_rain": 8,
+      "heatwave": 17
+    },
+    "Khordha": {
+      "cyclone": 3,
+      "heavy_rain": 8,
+      "heatwave": 8
+    },
+    "Mayurbhanj": {
+      "cyclone": 4,
+      "heavy_rain": 9,
+      "heatwave": 38
+    },
+    "Kalahandi": {
+      "cyclone": 4,
+      "heavy_rain": 19,
+      "heatwave": 63
+    }
+  },
+  "known_events": [
+    {
+      "event": "Phailin",
+      "district": "Ganjam",
+      "peril": "cyclone",
+      "reading": 129.2,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Phailin",
+      "district": "Puri",
+      "peril": "cyclone",
+      "reading": 114.1,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Phailin",
+      "district": "Khordha",
+      "peril": "cyclone",
+      "reading": 110.5,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Hudhud",
+      "district": "Ganjam",
+      "peril": "cyclone",
+      "reading": 69.1,
+      "threshold": 85.0,
+      "paid": false
+    },
+    {
+      "event": "Titli",
+      "district": "Ganjam",
+      "peril": "cyclone",
+      "reading": 103.3,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Fani",
+      "district": "Puri",
+      "peril": "cyclone",
+      "reading": 163.8,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Fani",
+      "district": "Khordha",
+      "peril": "cyclone",
+      "reading": 142.9,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Fani",
+      "district": "Cuttack",
+      "peril": "cyclone",
+      "reading": 128.5,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Amphan",
+      "district": "Balasore",
+      "peril": "cyclone",
+      "reading": 108.0,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Amphan",
+      "district": "Bhadrak",
+      "peril": "cyclone",
+      "reading": 86.8,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Amphan",
+      "district": "Kendrapara",
+      "peril": "cyclone",
+      "reading": 102.6,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Amphan",
+      "district": "Jagatsinghpur",
+      "peril": "cyclone",
+      "reading": 100.1,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Yaas",
+      "district": "Balasore",
+      "peril": "cyclone",
+      "reading": 119.9,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Yaas",
+      "district": "Bhadrak",
+      "peril": "cyclone",
+      "reading": 101.9,
+      "threshold": 85.0,
+      "paid": true
+    },
+    {
+      "event": "Fani rain",
+      "district": "Puri",
+      "peril": "heavy_rain",
+      "reading": 149.2,
+      "threshold": 115.6,
+      "paid": true
+    },
+    {
+      "event": "Fani rain",
+      "district": "Khordha",
+      "peril": "heavy_rain",
+      "reading": 290.9,
+      "threshold": 115.6,
+      "paid": true
+    }
+  ]
+}
