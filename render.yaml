@@ -1,0 +1,141 @@
+# Render Blueprint: the Raksha API (Docker) and its Postgres. Secrets are not here: Render asks for every
+# `sync: false` key when the Blueprint is created. The Firebase service-account JSON is added as the secret file
+# firebase-sa.json (mounted at /etc/secrets/firebase-sa.json).
+databases:
+  - name: raksha-db
+    plan: free
+    region: singapore
+    databaseName: raksha
+    user: raksha
+
+services:
+  - type: web
+    name: raksha-api
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: raksha-db
+          property: connectionString
+      - key: LOG_LEVEL
+        value: "INFO"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PAGE_SIZE_DEFAULT
+        value: "10"
+      - key: PAGE_SIZE_MAX
+        value: "50"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: "HS256"
+      - key: JWT_ACCESS_TTL_MINUTES
+        value: "15"
+      - key: JWT_REFRESH_TTL_DAYS
+        value: "30"
+      - key: PIN_MIN_LENGTH
+        value: "4"
+      - key: PIN_MAX_LENGTH
+        value: "6"
+      - key: PIN_MAX_ATTEMPTS
+        value: "5"
+      - key: PIN_LOCK_MINUTES
+        value: "15"
+      - key: BCRYPT_ROUNDS
+        value: "12"
+      - key: REFRESH_COOKIE_NAME
+        value: "raksha_refresh"
+      - key: REFRESH_COOKIE_SECURE
+        value: "true"
+      - key: REFRESH_COOKIE_SAMESITE
+        value: "lax"
+      - key: FIREBASE_PROJECT_ID
+        value: "raksha-hackodisha"
+      - key: FIREBASE_SERVICE_ACCOUNT_PATH
+        value: "/etc/secrets/firebase-sa.json"
+      - key: RISK_MODEL_BASE_URL
+        sync: false
+      - key: RISK_MODEL_TOKEN
+        sync: false
+      - key: PROVIDER_TIMEOUT_SECONDS
+        value: "60"
+      - key: GNANI_API_KEY
+        sync: false
+      - key: GNANI_BASE_URL
+        value: "https://api.vachana.ai"
+      - key: GNANI_STT_MODEL
+        value: "prisma-v3.0"
+      - key: GNANI_STT_LANGUAGES
+        value: "hi-IN,en-IN"
+      - key: GNANI_TTS_MODEL
+        value: "timbre-v3.0"
+      - key: GNANI_TTS_VOICE
+        value: "Shivani"
+      - key: PRUNE_API_KEY
+        sync: false
+      - key: PRUNE_BASE_URL
+        value: "https://api.withprune.com/v1"
+      - key: PRUNE_MODEL
+        value: "gemini-3.5-flash-lite"
+      - key: AUDIO_MAX_BYTES
+        value: "26214400"
+      - key: AUDIO_ALLOWED_TYPES
+        value: "wav,mp3,ogg,flac,aac,m4a"
+      - key: AUDIO_RETENTION_DAYS
+        value: "7"
+      - key: AUDIO_MAX_SECONDS
+        value: "600"
+      - key: STT_CHUNK_SECONDS
+        value: "28"
+      - key: FFMPEG_PATH
+        value: "/usr/bin/ffmpeg"
+      - key: SCAM_THRESHOLD
+        value: "0.85"
+      - key: SUSPICIOUS_THRESHOLD
+        value: "0.6"
+      - key: SAFETY_SCORE_PER_SCAM
+        value: "5"
+      - key: SAFETY_SCORE_MAX
+        value: "100"
+      - key: AUDIO_STORAGE_DIR
+        value: "/app/audio_storage"
+      - key: WEATHERAPI_BASE_URL
+        value: "https://api.weatherapi.com"
+      - key: WEATHERAPI_KEY
+        sync: false
+      - key: PRICING_CONFIG_PATH
+        value: "config/pricing.json"
+      - key: SAFETY_DISCOUNT_MAX_PCT
+        value: "20"
+      - key: SAFETY_DISCOUNT_PCT_PER_POINT
+        value: "0.2"
+      - key: MAX_COVER_WEEKS_OF_INCOME
+        value: "4"
+      - key: MAX_PREMIUM_PCT_OF_INCOME
+        value: "5"
+      - key: IMMINENT_FORECAST_DAYS
+        value: "3"
+      - key: POLICY_TERM_DAYS
+        value: "7"
+      - key: WALLET_TOPUP_MAX
+        value: "5000"
+      - key: TRIGGER_SIMULATION_ENABLED
+        value: "true"
+      - key: HSTS_ENABLED
+        value: "true"
+      - key: RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
+      - key: RATE_LIMIT_AUTH_PER_WINDOW
+        value: "10"
+      - key: RATE_LIMIT_EXPENSIVE_PER_WINDOW
+        value: "10"
+      - key: QUOTE_TEXT_MAX_CHARS
+        value: "1000"

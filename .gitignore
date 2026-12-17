@@ -1,0 +1,42 @@
+# Secrets & config
+.env
+.env.*
+!.env.example
+*-sa.json
+*service-account*.json
+firebase-*.json
+.kavach-db.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Data / generated
+audio_storage/
+scripts/probes/samples/*.wav
+scripts/probes/samples/*.m4a
+scripts/probes/samples/*.mp3
+scripts/probes/out/
+ml/data/
+
+# OS
+.DS_Store
+
+# Local secrets copies
+env.txt
+*.env.txt
+
+# ML artefacts
+ml/artifacts/
+ml/.venv/
+.test_audio_storage/
