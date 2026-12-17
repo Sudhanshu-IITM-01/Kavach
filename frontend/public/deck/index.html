@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kavach — Hackathon Pitch Deck (6 Slides)</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f4f2ec;
+      --card: #ffffff;
+      --surface: #f7f5f0;
+      --line: #e1dbd0;
+      --ink: #14171a;
+      --muted: #464c53;
+      --soft: #6c737b;
+      --obsidian: #11181c;
+      --teal-dark: #0c4a48;
+      --teal: #147a73;
+      --ember: #d95a22;
+      --ember-dark: #b34214;
+      --ember-light: #ee8852;
+      --safe: #15803d;
+      --danger: #c82829;
+    }
+    body {
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      background: #e5e1d8;
+      color: var(--ink);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 24px;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(55% 45% at 10% 0%, rgba(217, 90, 34, 0.10), transparent 70%),
+        radial-gradient(50% 40% at 95% 8%, rgba(20, 122, 115, 0.12), transparent 70%),
+        var(--bg);
+      padding: 48px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 60px -24px rgba(17, 24, 28, 0.25);
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .slide-dark {
+      background:
+        radial-gradient(65% 65% at 92% 10%, rgba(217, 90, 34, 0.22), transparent 65%),
+        radial-gradient(60% 60% at 10% 92%, rgba(20, 122, 115, 0.30), transparent 65%),
+        linear-gradient(145deg, #0d1418, #142329);
+      color: #ffffff;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+    .slide-dark .topbar { color: rgba(255, 255, 255, 0.65); }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .slide-dark .brand-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--ember); display: inline-block; }
+    .dot-safe { background: var(--safe); }
+    h1 {
+      font-size: 56px;
+      line-height: 1.06;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: 38px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .accent { color: var(--ember); }
+    .accent-light { color: var(--ember-light); }
+    .lead {
+      font-size: 19px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+    .slide-dark .lead { color: rgba(255, 255, 255, 0.80); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+    .grid-1-2 { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 36px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 12px 28px -18px rgba(17, 24, 28, 0.14);
+    }
+    .card-dark {
+      background: linear-gradient(145deg, var(--obsidian), #18272d);
+      border: 1px solid rgba(20, 122, 115, 0.35);
+      border-radius: 24px;
+      padding: 26px;
+      color: #ffffff;
+      box-shadow: 0 20px 40px -22px rgba(17, 24, 28, 0.55);
+    }
+    .card-tinted {
+      background: linear-gradient(145deg, rgba(238, 136, 82, 0.12), rgba(20, 122, 115, 0.08)), var(--card);
+      border: 1px solid rgba(217, 90, 34, 0.28);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .badge-ember { background: rgba(217, 90, 34, 0.12); color: var(--ember-dark); border: 1px solid rgba(217, 90, 34, 0.25); }
+    .badge-teal { background: rgba(20, 122, 115, 0.12); color: var(--teal-dark); border: 1px solid rgba(20, 122, 115, 0.25); }
+    .badge-dark { background: rgba(238, 136, 82, 0.18); color: var(--ember-light); border: 1px solid rgba(238, 136, 82, 0.35); }
+    .stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .stat-chip {
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .stat-chip b { font-size: 18px; display: block; color: var(--ember-dark); }
+    .shot-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: 0 24px 48px -24px rgba(17, 24, 28, 0.28);
+    }
+    .shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    ul.clean li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--ember);
+    }
+    .card-dark ul.clean li { color: rgba(255, 255, 255, 0.84); }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .flow-step {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .flow-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--ember);
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .flow-step h4 { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .flow-step p { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+    table.cmp {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    table.cmp th, table.cmp td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    table.cmp th { background: var(--surface); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); }
+    table.cmp tr:last-child td { border-bottom: none; }
+    .yes { color: var(--safe); font-weight: 700; }
+    .no { color: var(--soft); }
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--soft);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .slide-dark .foot {
+      color: rgba(255, 255, 255, 0.55);
+      border-top-color: rgba(255, 255, 255, 0.14);
+    }
+    .print-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 99;
+      display: flex;
+      gap: 10px;
+      background: rgba(17, 24, 28, 0.92);
+      padding: 8px 12px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+    .print-btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #d95a22;
+      color: #ffffff;
+    }
+    .print-btn:hover { background: #b34214; }
+    @media print {
+      body { background: none; }
+      .deck { padding: 0; gap: 0; }
+      .slide { box-shadow: none; }
+      .print-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Save / Print 6-Slide PDF</button>
+  </div>
+  <div class="deck">
+
+    <!-- SLIDE 1: TITLE & HOOK -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="brand-pill"><span class="dot"></span> KAVACH · FINTECH &amp; CYBER-SAFETY</span>
+        <span>WORKING PROTOTYPE · SLIDE 01 / 06</span>
+      </div>
+
+      <div class="grid-1-2">
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <span class="badge badge-ember" style="align-self:flex-start;">Voice-First Family Shield</span>
+          <h1>Some voices lie.<br><span class="accent">Kavach hears them.</span></h1>
+          <p class="lead">
+            A Hindi &amp; English family protection wallet that detects phone scams in real time, launches 60-minute <strong>1930 cyber rescue</strong>, and lowers weekly weather-cover premiums as family safety improves.
+          </p>
+          <div class="stat-row">
+            <div class="stat-chip"><b>Gnani AI</b>Prisma STT + Vachana TTS</div>
+            <div class="stat-chip"><b>Open-Meteo</b>Live Delhi-NCR Telemetry</div>
+            <div class="stat-chip"><b>125 Tests</b>Verified Full-Stack App</div>
+          </div>
+        </div>
+
+        <div class="shot-frame">
+          <img src="assets/home.png" alt="Kavach Home Bento Dashboard" />
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>Built for Indian Households · Hindi &amp; English</span>
+        <span>Tracks: FinTech · Cybersecurity · Voice AI · Climate Resilience</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM STATEMENT -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="brand-pill"><span class="dot"></span> THE PROBLEM</span>
+        <span>TWO UNINSURED HOUSEHOLD SHOCKS · SLIDE 02 / 06</span>
+      </div>
+
+      <div>
+        <h2>Indian families face two silent <span class="accent">liquidity shocks</span></h2>
+        <p class="lead" style="margin-top:8px;">Savings built over months disappear overnight from either a 3-minute scam call or an extreme weather week.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge badge-ember">Shock 1 · Elder Cyber-Fraud</span>
+          <h3 style="font-size:24px; font-weight:800; margin-top:14px;">Coercive Hindi &amp; Hinglish Call Scams</h3>
+          <ul class="clean">
+            <li><strong>Digital Arrest &amp; Fake KYC:</strong> Fraudsters impersonate CBI, TRAI, or bank officials to trigger panic transfers via UPI or AnyDesk.</li>
+            <li><strong>Caller-ID apps fail inside the call:</strong> Scammers constantly rotate new SIMs and WhatsApp calls that caller-ID databases have never seen.</li>
+            <li><strong>Missed 1930 Golden Hour:</strong> Victims miss the critical <strong>60-minute CFCFRMS bank-freeze window</strong> because they don't have structured UTR/complaint details ready.</li>
+          </ul>
+        </article>
+
+        <article class="card card-dark">
+          <span class="badge badge-dark">Shock 2 · Climate &amp; AQI Wage Loss</span>
+          <h3 style="font-size:24px; font-weight:800; margin-top:14px;">Outdoor Earners Lose Daily Income</h3>
+          <ul class="clean">
+            <li><strong>Extreme Urban Hazards:</strong> Delivery riders, drivers, and daily earners lose workdays during <strong>Severe AQI (400+)</strong>, <strong>Heatwaves (43°C+)</strong>, and <strong>Heavy Rain (65mm+)</strong>.</li>
+            <li><strong>Traditional insurance breaks down:</strong> High annual ticket sizes, English paperwork, and weeks of manual claims disputes exclude informal earners.</li>
+            <li><strong>Disconnected Safety Tools:</strong> Families have no single trusted wallet connecting protection for elders with income cover for earners.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="foot">
+        <span>Personas in Kavach: Elder Protected (Calls) + Delivery Partner / Earner (Weekly Cover)</span>
+        <span>Delhi-NCR &amp; Pan-India Urban Families</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SOLUTION & FLYWHEEL -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="brand-pill"><span class="dot"></span> THE KAVACH SOLUTION</span>
+        <span>SAFETY-TO-SAVINGS FLYWHEEL · SLIDE 03 / 06</span>
+      </div>
+
+      <div>
+        <h2>One connected <span class="accent">protection flywheel</span>, not disconnected widgets</h2>
+        <p class="lead" style="margin-top:6px;">Every prevented scam raises the family's Safety Score—directly discounting weekly income insurance.</p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <span class="flow-num">1</span>
+          <h4>Voice Scam Shield</h4>
+          <p>Record or upload calls in Hindi/English. Gnani Prisma transcribes; Kavach highlights exact red-flag spans and speaks an alert.</p>
+        </div>
+        <div class="flow-step" style="border-color:rgba(217,90,34,0.45); background:linear-gradient(160deg,#fff6ee,#ffffff);">
+          <span class="flow-num">2</span>
+          <h4>Safety Score (+5)</h4>
+          <p>Each verified scam increases the family's Safety Score (up to 100), unlocking <strong>5%–25% premium discounts</strong>.</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">3</span>
+          <h4>Voice-Quoted Cover</h4>
+          <p>Earners ask in plain words (<em>"10000 heatwave cover, 4000 a week"</em>) for affordable 7-day AQI, Heatwave, or Rain cover.</p>
+        </div>
+        <div class="flow-step" style="border-color:rgba(20,122,115,0.4);">
+          <span class="flow-num" style="background:var(--teal-dark);">4</span>
+          <h4>Zero-Claim Auto Payout</h4>
+          <p>When live Open-Meteo sensors cross the district trigger threshold, the wallet credits <strong>automatically</strong>.</p>
+        </div>
+      </div>
+
+      <div class="card-dark" style="display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px 26px;">
+        <div>
+          <span class="badge badge-dark">If Money Already Left · 1930 Golden-Hour Rescue</span>
+          <p style="margin-top:8px; font-size:15px; color:rgba(255,255,255,0.88);">
+            Built-in <strong>60-min CFCFRMS countdown</strong> · NPCI/RBI <strong>UTR length validator</strong> (UPI 12 · NEFT 16 · RTGS 22 digits) · <strong>On-device PII masking</strong> · 1-click masked complaint packet for <strong>cybercrime.gov.in</strong>.
+          </p>
+        </div>
+        <div style="flex:none; text-align:right;">
+          <span style="font-size:28px; font-weight:800; color:var(--ember-light); display:block;">1930</span>
+          <span style="font-size:12px; color:rgba(255,255,255,0.7);">Ready in 1 click</span>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>Negation-aware detection separates "Share OTP" (96% Scam) from "Never ask OTP" (Safe)</span>
+        <span>Zero paperwork · Spoken output in Hindi &amp; English</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ARCHITECTURE & LIVE PROOF -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="brand-pill"><span class="dot dot-safe"></span> LIVE ARCHITECTURE &amp; WORKING DEMO</span>
+        <span>REAL APIS · REAL PERSISTENCE · SLIDE 04 / 06</span>
+      </div>
+
+      <div class="grid-1-2" style="align-items:stretch;">
+        <div style="display:flex; flex-direction:column; gap:14px; justify-content:center;">
+          <h2>Built &amp; verified <span class="accent">end-to-end</span></h2>
+          <div class="card" style="padding:16px 20px;">
+            <span class="badge badge-teal">1. Speech Layer (Gnani.ai)</span>
+            <p style="font-size:14px; color:var(--muted); margin-top:6px;">
+              <strong>Prisma v3.0 STT</strong> (<code>indic-auto</code>) transcribes Hindi &amp; English call WAVs in ~350 ms; <strong>Vachana TTS</strong> (<code>timbre-v3.0</code>) speaks warnings &amp; quotes with client fallback.
+            </p>
+          </div>
+          <div class="card" style="padding:16px 20px;">
+            <span class="badge badge-ember">2. Kavach Intelligence Core</span>
+            <p style="font-size:14px; color:var(--muted); margin-top:6px;">
+              <strong>Kavach Scam Engine</strong> (8 fraud categories + PII redaction) + <strong>Natural-Language Quote Parser</strong> (English, Hinglish &amp; Devanagari numbers).
+            </p>
+          </div>
+          <div class="card" style="padding:16px 20px;">
+            <span class="badge badge-teal">3. Live Weather Oracle &amp; Storage</span>
+            <p style="font-size:14px; color:var(--muted); margin-top:6px;">
+              <strong>Open-Meteo API</strong> feeds live AQI, temperature &amp; rainfall into the trigger engine, backed by persistent ledger storage and <strong>125 passing tests</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; justify-content:center;">
+          <div class="shot-frame">
+            <img src="assets/shield.png" alt="Live Scam Shield 96% Verdict and Highlighted Transcript" />
+          </div>
+          <p style="font-size:12.5px; color:var(--soft); text-align:center;">
+            Actual live capture: 96% Scam Risk · Inline red-flag highlights · Spoken Gnani TTS warning active
+          </p>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>Stack: Next.js 16 · React 19 · TypeScript · Tailwind v4 · Gnani Prisma &amp; Vachana · Open-Meteo</span>
+        <span>Security: Server-only API keys · On-device PII masking</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: UNIT ECONOMICS & DIFFERENTIATION -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="brand-pill"><span class="dot"></span> ECONOMICS &amp; COMPETITIVE MOAT</span>
+        <span>WHY KAVACH IS SUSTAINABLE · SLIDE 05 / 06</span>
+      </div>
+
+      <div class="grid-2" style="align-items:center; gap:24px;">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <h2 style="font-size:32px;">Pooled risk math + <span class="accent">zero fake claims</span></h2>
+          <div class="card card-tinted" style="padding:14px 18px;">
+            <h4 style="font-size:15px; font-weight:800;">How ₹190/week funds ₹10,000 payouts</h4>
+            <ul class="clean" style="margin-top:6px; gap:6px;">
+              <li style="font-size:13.5px; line-height:1.38;"><strong>Risk Pooling:</strong> 10,000 earners × ₹190/wk = <strong>₹19 Lakh/week pool</strong>. Severe thresholds (<strong>400 AQI, 43°C, 65mm</strong>) hit only in extreme peak weeks.</li>
+              <li style="font-size:13.5px; line-height:1.38;"><strong>Underwriting Guards:</strong> Built-in <code>OVER_INSURED</code>, <code>UNAFFORDABLE</code>, and <code>EVENT_IMMINENT</code> rules block moral hazard and storm-chasing quotes.</li>
+              <li style="font-size:13.5px; line-height:1.38;"><strong>Revenue:</strong> 10–15% platform distribution margin + B2B2C partnerships with gig fleets &amp; micro-lenders.</li>
+            </ul>
+          </div>
+
+          <table class="cmp" style="font-size:13px;">
+            <thead>
+              <tr><th style="padding:8px 12px;">Capability</th><th style="padding:8px 12px;">Caller-ID</th><th style="padding:8px 12px;">Old Insurance</th><th style="padding:8px 12px;">Kavach</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px 12px;">Analyzes Hindi/English call content</td><td class="no" style="padding:8px 12px;">No</td><td class="no" style="padding:8px 12px;">No</td><td class="yes" style="padding:8px 12px;">Yes (Gnani + Rules)</td></tr>
+              <tr><td style="padding:8px 12px;">Spoken warnings + 1930 NCRP packet</td><td class="no" style="padding:8px 12px;">No</td><td class="no" style="padding:8px 12px;">No</td><td class="yes" style="padding:8px 12px;">Yes (Masked + UTR)</td></tr>
+              <tr><td style="padding:8px 12px;">Zero-paperwork live weather payout</td><td class="no" style="padding:8px 12px;">No</td><td class="no" style="padding:8px 12px;">Weeks</td><td class="yes" style="padding:8px 12px;">Instant Wallet Credit</td></tr>
+              <tr><td style="padding:8px 12px;">Safety habits cut premiums</td><td class="no" style="padding:8px 12px;">No</td><td class="no" style="padding:8px 12px;">No</td><td class="yes" style="padding:8px 12px;">Safety Score Flywheel</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="shot-frame">
+            <img src="assets/cover.png" alt="Live Cover Quote and Open-Meteo Weather Lab" style="max-height:430px; object-fit:contain;" />
+          </div>
+          <p style="font-size:12px; color:var(--soft); text-align:center;">
+            Actual live capture: Voice/Text Heatwave Quote (₹291/wk after 5% Safety Discount) + Live Open-Meteo Lab
+          </p>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>No claims adjusters needed · Objective third-party sensor triggers</span>
+        <span>Voice costs ~₹0.53 per audio cycle on Gnani</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ROADMAP & IMPACT -->
+    <section class="slide slide-dark">
+      <div class="topbar">
+        <span class="brand-pill"><span class="dot"></span> IMPACT &amp; ROADMAP</span>
+        <span>BUILT TO SCALE ACROSS BHARAT · SLIDE 06 / 06</span>
+      </div>
+
+      <div style="max-width:960px;">
+        <span class="badge badge-dark">From Hackathon Prototype to Nationwide Safety Net</span>
+        <h2 style="font-size:44px; margin-top:14px;">Protecting <span class="accent-light">elders from fraud</span> &amp; <span class="accent-light">earners from climate shocks</span></h2>
+      </div>
+
+      <div class="grid-3">
+        <article class="card-dark" style="border-color:rgba(238,136,82,0.45);">
+          <span class="badge badge-dark">Phase 1 · Today (Live MVP)</span>
+          <h4 style="font-size:19px; font-weight:800; margin-top:12px;">Full-Stack Working App</h4>
+          <ul class="clean">
+            <li>Live Gnani Prisma STT &amp; Vachana TTS in Hindi &amp; English</li>
+            <li>1930 Golden-Hour Rescue &amp; PII-masked NCRP packet builder</li>
+            <li>Delhi-NCR Open-Meteo triggers + persistent wallet (125 passing tests)</li>
+          </ul>
+        </article>
+
+        <article class="card-dark">
+          <span class="badge badge-dark">Phase 2 · 3 Months</span>
+          <h4 style="font-size:19px; font-weight:800; margin-top:12px;">Delhi-NCR Pilot</h4>
+          <ul class="clean">
+            <li>WhatsApp forwarding bot for 1-tap SMS/call screenshot checks</li>
+            <li>Android call-companion alerts for high-risk elder households</li>
+            <li>Pilot with 500+ Delhi-NCR delivery partners &amp; RWAs</li>
+          </ul>
+        </article>
+
+        <article class="card-dark">
+          <span class="badge badge-dark">Phase 3 · 12 Months</span>
+          <h4 style="font-size:19px; font-weight:800; margin-top:12px;">Institutional Scale</h4>
+          <ul class="clean">
+            <li>IRDAI Sandbox partnership with licensed general insurers</li>
+            <li>NPCI UPI AutoPay for ₹50–₹250/wk micro-cover mandates</li>
+            <li>Expand Gnani voice coverage across 11+ Indian languages</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="foot">
+        <span>Team Kavach · Live Demo Ready at localhost:3000</span>
+        <span>Thank You · Questions?</span>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
