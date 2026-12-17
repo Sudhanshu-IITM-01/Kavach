@@ -1,0 +1,20 @@
+{
+  "raksha-loss-scenarios": {
+    "dataset_id": "1b3e1476-3d0c-4265-a75b-5cce827826ef",
+    "grade_before": "D",
+    "grade_after": "D",
+    "score_before": 5,
+    "score_after": 4.8,
+    "percentile_after": 13.7,
+    "improvement_percent": -4
+  },
+  "raksha-scam-calls": {
+    "dataset_id": "31fdb8de-5542-4cc9-844f-15e4a902c1e3",
+    "grade_before": "C",
+    "grade_after": "C",
+    "score_before": 6,
+    "score_after": 5.6,
+    "percentile_after": 13.8,
+    "improvement_percent": -6.7
+  }
+}

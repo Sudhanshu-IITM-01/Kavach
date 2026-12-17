@@ -1,0 +1,60 @@
+[
+  {
+    "experiment_id": "03f7bbfb-be29-46dc-bbd0-bebf33f5d0fb",
+    "dataset_id": "12257848-7b1f-4fc3-bc9f-205745c7b77f",
+    "base_model": "Qwen/Qwen3.5-2B",
+    "train_rows": 1154,
+    "started_at": "20261212-091822",
+    "status": "succeeded",
+    "best_win_rate": 0.6331,
+    "iterations_completed": 1,
+    "download_available": true,
+    "best_hyperparams": {
+      "lora_r": 16,
+      "n_epochs": 1,
+      "batch_size": "max",
+      "lora_alpha": 32,
+      "lora_dropout": 0,
+      "min_lr_ratio": 0.1,
+      "warmup_ratio": 0.03,
+      "weight_decay": 0,
+      "learning_rate": 5e-05,
+      "max_grad_norm": 1,
+      "train_on_inputs": false,
+      "lr_scheduler_type": "cosine",
+      "scheduler_num_cycles": 0.5,
+      "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+      "training_type": "lora"
+    },
+    "error": null
+  },
+  {
+    "experiment_id": "6343b21d-7c66-44e9-8f32-ef3cda57349d",
+    "dataset_id": "a169546f-8ac0-49d5-a942-db53a2f02e3c",
+    "base_model": "Qwen/Qwen3.5-2B",
+    "train_rows": 1665,
+    "started_at": "20261212-144033",
+    "status": "succeeded",
+    "best_win_rate": 0.6603,
+    "iterations_completed": 1,
+    "download_available": true,
+    "best_hyperparams": {
+      "lora_r": 16,
+      "n_epochs": 1,
+      "batch_size": "max",
+      "lora_alpha": 32,
+      "lora_dropout": 0,
+      "min_lr_ratio": 0.1,
+      "warmup_ratio": 0.03,
+      "weight_decay": 0,
+      "learning_rate": 5e-05,
+      "max_grad_norm": 1,
+      "train_on_inputs": false,
+      "lr_scheduler_type": "cosine",
+      "scheduler_num_cycles": 0.5,
+      "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+      "training_type": "lora"
+    },
+    "error": null
+  }
+]

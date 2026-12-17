@@ -1,0 +1,31 @@
+{
+  "rows_read": 1500,
+  "kept": 1359,
+  "duplicates": 56,
+  "repaired_labels": 0,
+  "set_aside_refusals": 80,
+  "rejected": {
+    "SCAM_CALL:bad_transcript": 5
+  },
+  "train_rows": 1154,
+  "holdout_rows": 205,
+  "class_counts": {
+    "PRICE_RISK:BAND_1": 25,
+    "PRICE_RISK:BAND_2": 101,
+    "PRICE_RISK:BAND_3": 190,
+    "PRICE_RISK:BAND_4": 113,
+    "PRICE_RISK:BAND_5": 135,
+    "SCAM_CALL:SAFE_BANK": 51,
+    "SCAM_CALL:SAFE_DELIVERY": 59,
+    "SCAM_CALL:SAFE_OTHER": 58,
+    "SCAM_CALL:SCAM_COURIER_CUSTOMS": 98,
+    "SCAM_CALL:SCAM_DIGITAL_ARREST": 172,
+    "SCAM_CALL:SCAM_FAKE_KYC": 112,
+    "SCAM_CALL:SCAM_LOTTERY": 74,
+    "SCAM_CALL:SCAM_RELATIVE_IMPERSONATION": 105,
+    "SCAM_CALL:SUSPICIOUS": 66
+  },
+  "thin_classes": {
+    "PRICE_RISK:BAND_1": 25
+  }
+}

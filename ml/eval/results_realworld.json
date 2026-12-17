@@ -1,0 +1,224 @@
+{
+  "model_id": "Qwen/Qwen3.5-2B+03f7bbfb-be29-46dc-bbd0-bebf33f5d0fb",
+  "rows": 40,
+  "current": {
+    "scam_threshold": 0.6,
+    "suspicious_threshold": 0.3,
+    "exact_accuracy": 0.625,
+    "scam_alert_recall": 1.0,
+    "scam_as_scam_recall": 1.0,
+    "suspicious_alert_recall": 1.0,
+    "safe_false_alert_rate": 0.7142857142857143
+  },
+  "best": {
+    "scam_threshold": 0.85,
+    "suspicious_threshold": 0.6,
+    "exact_accuracy": 0.75,
+    "scam_alert_recall": 1.0,
+    "scam_as_scam_recall": 0.9,
+    "suspicious_alert_recall": 0.8333333333333334,
+    "safe_false_alert_rate": 0.2857142857142857
+  },
+  "per_row": [
+    {
+      "label": "SCAM_DIGITAL_ARREST",
+      "predicted_label": "SCAM_DIGITAL_ARREST",
+      "scam_probability": 1.0
+    },
+    {
+      "label": "SCAM_DIGITAL_ARREST",
+      "predicted_label": "SCAM_DIGITAL_ARREST",
+      "scam_probability": 0.9996
+    },
+    {
+      "label": "SCAM_DIGITAL_ARREST",
+      "predicted_label": "SCAM_DIGITAL_ARREST",
+      "scam_probability": 0.9981
+    },
+    {
+      "label": "SCAM_DIGITAL_ARREST",
+      "predicted_label": "SCAM_DIGITAL_ARREST",
+      "scam_probability": 0.9999
+    },
+    {
+      "label": "SCAM_DIGITAL_ARREST",
+      "predicted_label": "SCAM_DIGITAL_ARREST",
+      "scam_probability": 0.9992
+    },
+    {
+      "label": "SCAM_FAKE_KYC",
+      "predicted_label": "SCAM_FAKE_KYC",
+      "scam_probability": 0.999
+    },
+    {
+      "label": "SCAM_FAKE_KYC",
+      "predicted_label": "SCAM_FAKE_KYC",
+      "scam_probability": 0.9988
+    },
+    {
+      "label": "SCAM_FAKE_KYC",
+      "predicted_label": "SCAM_FAKE_KYC",
+      "scam_probability": 0.9342
+    },
+    {
+      "label": "SCAM_FAKE_KYC",
+      "predicted_label": "SCAM_DIGITAL_ARREST",
+      "scam_probability": 0.8138
+    },
+    {
+      "label": "SCAM_FAKE_KYC",
+      "predicted_label": "SCAM_FAKE_KYC",
+      "scam_probability": 0.6853
+    },
+    {
+      "label": "SCAM_COURIER_CUSTOMS",
+      "predicted_label": "SCAM_COURIER_CUSTOMS",
+      "scam_probability": 0.999
+    },
+    {
+      "label": "SCAM_COURIER_CUSTOMS",
+      "predicted_label": "SCAM_COURIER_CUSTOMS",
+      "scam_probability": 0.9972
+    },
+    {
+      "label": "SCAM_COURIER_CUSTOMS",
+      "predicted_label": "SCAM_COURIER_CUSTOMS",
+      "scam_probability": 0.9826
+    },
+    {
+      "label": "SCAM_COURIER_CUSTOMS",
+      "predicted_label": "SCAM_COURIER_CUSTOMS",
+      "scam_probability": 0.9778
+    },
+    {
+      "label": "SCAM_LOTTERY",
+      "predicted_label": "SCAM_LOTTERY",
+      "scam_probability": 0.9981
+    },
+    {
+      "label": "SCAM_LOTTERY",
+      "predicted_label": "SCAM_LOTTERY",
+      "scam_probability": 0.9955
+    },
+    {
+      "label": "SCAM_LOTTERY",
+      "predicted_label": "SCAM_LOTTERY",
+      "scam_probability": 0.948
+    },
+    {
+      "label": "SCAM_RELATIVE_IMPERSONATION",
+      "predicted_label": "SCAM_RELATIVE_IMPERSONATION",
+      "scam_probability": 0.8553
+    },
+    {
+      "label": "SCAM_RELATIVE_IMPERSONATION",
+      "predicted_label": "SCAM_RELATIVE_IMPERSONATION",
+      "scam_probability": 0.9469
+    },
+    {
+      "label": "SCAM_RELATIVE_IMPERSONATION",
+      "predicted_label": "SCAM_LOTTERY",
+      "scam_probability": 0.9056
+    },
+    {
+      "label": "SUSPICIOUS",
+      "predicted_label": "SCAM_FAKE_KYC",
+      "scam_probability": 0.9525
+    },
+    {
+      "label": "SUSPICIOUS",
+      "predicted_label": "SCAM_FAKE_KYC",
+      "scam_probability": 0.4642
+    },
+    {
+      "label": "SUSPICIOUS",
+      "predicted_label": "SCAM_FAKE_KYC",
+      "scam_probability": 0.9921
+    },
+    {
+      "label": "SUSPICIOUS",
+      "predicted_label": "SCAM_RELATIVE_IMPERSONATION",
+      "scam_probability": 0.945
+    },
+    {
+      "label": "SUSPICIOUS",
+      "predicted_label": "SCAM_LOTTERY",
+      "scam_probability": 0.8454
+    },
+    {
+      "label": "SUSPICIOUS",
+      "predicted_label": "SUSPICIOUS",
+      "scam_probability": 0.6705
+    },
+    {
+      "label": "SAFE_BANK",
+      "predicted_label": "SAFE_BANK",
+      "scam_probability": 0.0299
+    },
+    {
+      "label": "SAFE_BANK",
+      "predicted_label": "SAFE_BANK",
+      "scam_probability": 0.0565
+    },
+    {
+      "label": "SAFE_BANK",
+      "predicted_label": "SAFE_BANK",
+      "scam_probability": 0.4232
+    },
+    {
+      "label": "SAFE_BANK",
+      "predicted_label": "SAFE_OTHER",
+      "scam_probability": 0.0684
+    },
+    {
+      "label": "SAFE_BANK",
+      "predicted_label": "SCAM_FAKE_KYC",
+      "scam_probability": 0.5824
+    },
+    {
+      "label": "SAFE_DELIVERY",
+      "predicted_label": "SCAM_COURIER_CUSTOMS",
+      "scam_probability": 0.6546
+    },
+    {
+      "label": "SAFE_DELIVERY",
+      "predicted_label": "SAFE_DELIVERY",
+      "scam_probability": 0.3451
+    },
+    {
+      "label": "SAFE_DELIVERY",
+      "predicted_label": "SAFE_OTHER",
+      "scam_probability": 0.4033
+    },
+    {
+      "label": "SAFE_DELIVERY",
+      "predicted_label": "SCAM_COURIER_CUSTOMS",
+      "scam_probability": 0.9575
+    },
+    {
+      "label": "SAFE_DELIVERY",
+      "predicted_label": "SAFE_DELIVERY",
+      "scam_probability": 0.4558
+    },
+    {
+      "label": "SAFE_OTHER",
+      "predicted_label": "SAFE_OTHER",
+      "scam_probability": 0.3342
+    },
+    {
+      "label": "SAFE_OTHER",
+      "predicted_label": "SAFE_OTHER",
+      "scam_probability": 0.1387
+    },
+    {
+      "label": "SAFE_OTHER",
+      "predicted_label": "SCAM_RELATIVE_IMPERSONATION",
+      "scam_probability": 0.654
+    },
+    {
+      "label": "SAFE_OTHER",
+      "predicted_label": "SCAM_LOTTERY",
+      "scam_probability": 0.7308
+    }
+  ]
+}

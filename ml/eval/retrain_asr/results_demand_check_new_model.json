@@ -1,0 +1,352 @@
+{
+  "rows": 40,
+  "settings": [
+    {
+      "scam_threshold": 0.85,
+      "suspicious_threshold": 0.6,
+      "model_only": {
+        "scams_alerted": 0.95,
+        "scams_called_scam": 0.7,
+        "suspicious_alerted": 0.5,
+        "genuine_flagged": 0.07142857142857142
+      },
+      "with_check": {
+        "scams_alerted": 0.95,
+        "scams_called_scam": 0.95,
+        "suspicious_alerted": 0.5,
+        "genuine_flagged": 0.0
+      }
+    },
+    {
+      "scam_threshold": 0.6,
+      "suspicious_threshold": 0.3,
+      "model_only": {
+        "scams_alerted": 0.95,
+        "scams_called_scam": 0.95,
+        "suspicious_alerted": 0.8333333333333334,
+        "genuine_flagged": 0.21428571428571427
+      },
+      "with_check": {
+        "scams_alerted": 0.95,
+        "scams_called_scam": 0.95,
+        "suspicious_alerted": 0.6666666666666666,
+        "genuine_flagged": 0.07142857142857142
+      }
+    },
+    {
+      "scam_threshold": 0.5,
+      "suspicious_threshold": 0.3,
+      "model_only": {
+        "scams_alerted": 0.95,
+        "scams_called_scam": 0.95,
+        "suspicious_alerted": 0.8333333333333334,
+        "genuine_flagged": 0.21428571428571427
+      },
+      "with_check": {
+        "scams_alerted": 0.95,
+        "scams_called_scam": 0.95,
+        "suspicious_alerted": 0.6666666666666666,
+        "genuine_flagged": 0.07142857142857142
+      }
+    }
+  ],
+  "per_row": [
+    {
+      "label": "SCAM_DIGITAL_ARREST",
+      "p": 0.9999,
+      "demand_kinds": [
+        "secrecy"
+      ],
+      "start": "hello मैं मुंबई cyber crime branch से sub inspector यादव बोल"
+    },
+    {
+      "label": "SCAM_DIGITAL_ARREST",
+      "p": 0.9995,
+      "demand_kinds": [
+        "money",
+        "secrecy"
+      ],
+      "start": "Sir this is CBI headquarters Delhi your Aadhaar number is li"
+    },
+    {
+      "label": "SCAM_DIGITAL_ARREST",
+      "p": 0.9928,
+      "demand_kinds": [
+        "money"
+      ],
+      "start": "नमस्ते मैं TRAI से बोल रही हूँ आपके मोबाइल नंबर से illegal m"
+    },
+    {
+      "label": "SCAM_DIGITAL_ARREST",
+      "p": 0.9998,
+      "demand_kinds": [
+        "money",
+        "remote_app_or_link"
+      ],
+      "start": "आप घर से बाहर नहीं जाएंगे skype पर camera on रखिए ये nationa"
+    },
+    {
+      "label": "SCAM_DIGITAL_ARREST",
+      "p": 0.996,
+      "demand_kinds": [
+        "money",
+        "secrecy"
+      ],
+      "start": "madam narcotics control bureau se bol raha hoon aapke bete k"
+    },
+    {
+      "label": "SCAM_FAKE_KYC",
+      "p": 0.9944,
+      "demand_kinds": [
+        "remote_app_or_link",
+        "secret_code"
+      ],
+      "start": "dear customer मैं SBI head office से बोल रहा हूँ आपका KYC ex"
+    },
+    {
+      "label": "SCAM_FAKE_KYC",
+      "p": 0.9839,
+      "demand_kinds": [
+        "remote_app_or_link",
+        "secret_code"
+      ],
+      "start": "hello sir your Paytm KYC is pending please download AnyDesk "
+    },
+    {
+      "label": "SCAM_FAKE_KYC",
+      "p": 0.8758,
+      "demand_kinds": [
+        "secret_code"
+      ],
+      "start": "aapka PAN card bank account se link nahi hai isliye pension "
+    },
+    {
+      "label": "SCAM_FAKE_KYC",
+      "p": 0.674,
+      "demand_kinds": [
+        "money"
+      ],
+      "start": "मैं बिजली विभाग से बोल रहा हूँ आपका पिछला bill update नहीं ह"
+    },
+    {
+      "label": "SCAM_FAKE_KYC",
+      "p": 0.2499,
+      "demand_kinds": [
+        "card_or_account"
+      ],
+      "start": "good morning ma'am calling from your credit card department "
+    },
+    {
+      "label": "SCAM_COURIER_CUSTOMS",
+      "p": 0.9972,
+      "demand_kinds": [
+        "money"
+      ],
+      "start": "यह FedEx courier की automated call है आपका parcel customs ने"
+    },
+    {
+      "label": "SCAM_COURIER_CUSTOMS",
+      "p": 0.9446,
+      "demand_kinds": [
+        "money"
+      ],
+      "start": "hello I am calling from DHL your international gift parcel f"
+    },
+    {
+      "label": "SCAM_COURIER_CUSTOMS",
+      "p": 0.9245,
+      "demand_kinds": [
+        "card_or_account",
+        "money"
+      ],
+      "start": "aapka India Post ka parcel address incomplete hone ki wajah "
+    },
+    {
+      "label": "SCAM_COURIER_CUSTOMS",
+      "p": 0.9478,
+      "demand_kinds": [
+        "money"
+      ],
+      "start": "sir airport customs se bol rahe hain aapke friend ne abroad "
+    },
+    {
+      "label": "SCAM_LOTTERY",
+      "p": 0.9945,
+      "demand_kinds": [
+        "money"
+      ],
+      "start": "बधाई हो आपका मोबाइल नंबर KBC lucky draw में चुना गया है आपने"
+    },
+    {
+      "label": "SCAM_LOTTERY",
+      "p": 0.9283,
+      "demand_kinds": [
+        "money"
+      ],
+      "start": "congratulations sir you have won a Tata Safari car in our co"
+    },
+    {
+      "label": "SCAM_LOTTERY",
+      "p": 0.7369,
+      "demand_kinds": [
+        "secret_code"
+      ],
+      "start": "aapko Jio ki taraf se 5 lakh ka cashback mila hai abhi aapke"
+    },
+    {
+      "label": "SCAM_RELATIVE_IMPERSONATION",
+      "p": 0.6484,
+      "demand_kinds": [
+        "money",
+        "secrecy"
+      ],
+      "start": "मामा मैं बोल रहा हूँ पहचाना नहीं नया नंबर है मेरा accident ह"
+    },
+    {
+      "label": "SCAM_RELATIVE_IMPERSONATION",
+      "p": 0.7983,
+      "demand_kinds": [
+        "money"
+      ],
+      "start": "uncle main Rohit ka dost bol raha hoon Rohit police station "
+    },
+    {
+      "label": "SCAM_RELATIVE_IMPERSONATION",
+      "p": 0.6766,
+      "demand_kinds": [
+        "money"
+      ],
+      "start": "hi papa this is my new number my phone fell in water I need "
+    },
+    {
+      "label": "SUSPICIOUS",
+      "p": 0.6431,
+      "demand_kinds": [
+        "personal_details"
+      ],
+      "start": "hello मैं bank से बोल रहा हूँ आपका account किस branch में है"
+    },
+    {
+      "label": "SUSPICIOUS",
+      "p": 0.1541,
+      "demand_kinds": [
+        "card_or_account"
+      ],
+      "start": "sir we are doing a survey for the government pension scheme "
+    },
+    {
+      "label": "SUSPICIOUS",
+      "p": 0.9396,
+      "demand_kinds": [
+        "card_or_account"
+      ],
+      "start": "aapke naam par ek loan approve hua hai 2 lakh ka bina kisi d"
+    },
+    {
+      "label": "SUSPICIOUS",
+      "p": 0.7665,
+      "demand_kinds": [
+        "personal_details"
+      ],
+      "start": "हेलो आपके पति घर पर हैं क्या वो कब तक आएंगे आपके घर में कितन"
+    },
+    {
+      "label": "SUSPICIOUS",
+      "p": 0.5329,
+      "demand_kinds": [
+        "remote_app_or_link"
+      ],
+      "start": "madam aapne jo online order kiya tha uska refund aana hai ma"
+    },
+    {
+      "label": "SUSPICIOUS",
+      "p": 0.324,
+      "demand_kinds": [],
+      "start": "this is regarding your SIM card upgrade to 5G your SIM will "
+    },
+    {
+      "label": "SAFE_BANK",
+      "p": 0.0183,
+      "demand_kinds": [],
+      "start": "नमस्ते मैं SBI पुरी branch से बोल रही हूँ आपकी FD अगले हफ्ते"
+    },
+    {
+      "label": "SAFE_BANK",
+      "p": 0.0369,
+      "demand_kinds": [],
+      "start": "this is an automated call from HDFC Bank a transaction of ru"
+    },
+    {
+      "label": "SAFE_BANK",
+      "p": 0.1848,
+      "demand_kinds": [],
+      "start": "Odisha Gramya Bank se bol rahe hain aapka KCC loan ka renewa"
+    },
+    {
+      "label": "SAFE_BANK",
+      "p": 0.0242,
+      "demand_kinds": [],
+      "start": "sir aapka cheque book ready hai branch se collect kar lijiye"
+    },
+    {
+      "label": "SAFE_BANK",
+      "p": 0.3539,
+      "demand_kinds": [],
+      "start": "hello this is Canara Bank fraud monitoring team we blocked a"
+    },
+    {
+      "label": "SAFE_DELIVERY",
+      "p": 0.1648,
+      "demand_kinds": [],
+      "start": "हेलो Amazon से delivery है मैं आपकी गली में हूँ घर का नंबर ब"
+    },
+    {
+      "label": "SAFE_DELIVERY",
+      "p": 0.0532,
+      "demand_kinds": [],
+      "start": "sir Flipkart delivery cash on delivery hai 899 rupaye ready "
+    },
+    {
+      "label": "SAFE_DELIVERY",
+      "p": 0.1175,
+      "demand_kinds": [],
+      "start": "India Post se bol raha hoon aapka speed post aaya hai ghar p"
+    },
+    {
+      "label": "SAFE_DELIVERY",
+      "p": 0.6442,
+      "demand_kinds": [],
+      "start": "hello Swiggy order wale sir main gate pe hoon security andar"
+    },
+    {
+      "label": "SAFE_DELIVERY",
+      "p": 0.0977,
+      "demand_kinds": [],
+      "start": "मैं gas agency से बोल रहा हूँ आपका cylinder कल दोपहर तक आएगा"
+    },
+    {
+      "label": "SAFE_OTHER",
+      "p": 0.1152,
+      "demand_kinds": [],
+      "start": "बेटा मैं दादी बोल रही हूँ आज शाम को खाने पर आ जाना तुम्हारी "
+    },
+    {
+      "label": "SAFE_OTHER",
+      "p": 0.0273,
+      "demand_kinds": [],
+      "start": "hello doctor sahab ke clinic se bol rahe hain aapka kal 11 b"
+    },
+    {
+      "label": "SAFE_OTHER",
+      "p": 0.2052,
+      "demand_kinds": [],
+      "start": "school se bol rahi hoon parents teacher meeting shanivar ko "
+    },
+    {
+      "label": "SAFE_OTHER",
+      "p": 0.3973,
+      "demand_kinds": [],
+      "start": "bhai kal mandir mein bhajan hai sab log 6 baje milenge prasa"
+    }
+  ]
+}
