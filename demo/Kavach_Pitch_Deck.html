@@ -261,9 +261,10 @@
       right: 16px;
       z-index: 99;
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
       background: rgba(17, 24, 28, 0.92);
-      padding: 8px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(10px);
@@ -272,13 +273,24 @@
       border: 0;
       cursor: pointer;
       border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 13px;
+      padding: 7px 14px;
+      font-size: 12.5px;
       font-weight: 700;
       background: #d95a22;
       color: #ffffff;
     }
     .print-btn:hover { background: #b34214; }
+    .nav-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.18); }
     @media print {
       body { background: none; }
       .deck { padding: 0; gap: 0; }
@@ -289,7 +301,10 @@
 </head>
 <body>
   <div class="print-bar">
-    <button class="print-btn" onclick="window.print()">Save / Print 6-Slide PDF</button>
+    <button class="nav-btn" type="button" onclick="stepSlide(-1)">Prev</button>
+    <button class="nav-btn" type="button" onclick="stepSlide(1)">Next</button>
+    <button class="nav-btn" type="button" onclick="document.documentElement.requestFullscreen?.()">Fullscreen</button>
+    <button class="print-btn" type="button" onclick="window.print()">Save / Print 6-Slide PDF</button>
   </div>
   <div class="deck">
 
@@ -320,7 +335,7 @@
       </div>
 
       <div class="foot">
-        <span>Built for Indian Households · Hindi &amp; English</span>
+        <span>Built for Indian Households · Hindi &amp; English · github.com/Sudhanshu-IITM-01/Kavach</span>
         <span>Tracks: FinTech · Cybersecurity · Voice AI · Climate Resilience</span>
       </div>
     </section>
@@ -558,11 +573,26 @@
       </div>
 
       <div class="foot">
-        <span>Team Kavach · Live Demo Ready at localhost:3000</span>
+        <span>Team Kavach · github.com/Sudhanshu-IITM-01/Kavach · Demo Reset Ready</span>
         <span>Thank You · Questions?</span>
       </div>
     </section>
 
   </div>
+  <script>
+    function stepSlide(delta) {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      if (!slides.length) return;
+      const mid = window.scrollY + window.innerHeight * 0.45;
+      let idx = slides.findIndex((s) => s.offsetTop + s.offsetHeight > mid);
+      if (idx === -1) idx = 0;
+      const next = Math.max(0, Math.min(slides.length - 1, idx + delta));
+      slides[next].scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); stepSlide(1); }
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); stepSlide(-1); }
+    });
+  </script>
 </body>
 </html>
