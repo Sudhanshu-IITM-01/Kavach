@@ -264,6 +264,8 @@
       backdrop-filter: blur(10px);
     }
     .print-btn {
+      display: inline-block;
+      text-decoration: none;
       border: 0;
       cursor: pointer;
       border-radius: 999px;
@@ -275,6 +277,8 @@
     }
     .print-btn:hover { background: #b34214; }
     .nav-btn {
+      display: inline-block;
+      text-decoration: none;
       border: 1px solid rgba(255, 255, 255, 0.22);
       cursor: pointer;
       border-radius: 999px;
@@ -298,7 +302,7 @@
     <button class="nav-btn" type="button" onclick="stepSlide(-1)">Prev</button>
     <button class="nav-btn" type="button" onclick="stepSlide(1)">Next</button>
     <button class="nav-btn" type="button" onclick="document.documentElement.requestFullscreen?.()">Fullscreen</button>
-    <button class="print-btn" type="button" onclick="window.print()">Save / Print 7-Slide PDF</button>
+    <a class="print-btn" href="/deck/Kavach_Round1_PPT.pdf" download="Kavach_Round1_PPT.pdf">Download 7-Slide PDF</a>
   </div>
 
   <div class="deck">
