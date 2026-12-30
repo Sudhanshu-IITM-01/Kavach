@@ -3,9 +3,6 @@ import type { IconName } from "@/components/shell/icons";
 export const NAV: readonly { href: string; label: string; icon: IconName }[] = [
   { href: "/home", label: "Home", icon: "home" },
   { href: "/shield", label: "Scam Shield", icon: "shield" },
-  { href: "/moderate", label: "Indic Studio", icon: "moderate" },
-  { href: "/escalations", label: "Escalations", icon: "escalations" },
-  { href: "/benchmark", label: "Benchmark", icon: "benchmark" },
   { href: "/rescue", label: "1930 Rescue", icon: "rescue" },
   { href: "/cover", label: "Cover", icon: "cover" },
   { href: "/wallet", label: "Wallet", icon: "wallet" },
