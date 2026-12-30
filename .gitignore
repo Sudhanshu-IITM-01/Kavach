@@ -6,6 +6,7 @@
 *service-account*.json
 firebase-*.json
 .kavach-db.json
+.kavach-escalations.json
 
 # Python
 .venv/

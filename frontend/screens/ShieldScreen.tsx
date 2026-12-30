@@ -199,7 +199,15 @@ export function ShieldScreen() {
             <p className="text-sm leading-relaxed text-ink-900/80">
               Start the 60-minute golden-hour timer, validate your UPI / UTR reference, and copy a masked complaint packet for 1930 &amp; cybercrime.gov.in.
             </p>
-            <Link href="/rescue" className="dash-cta self-start">Open 1930 Rescue →</Link>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/rescue" className="dash-cta self-start">Open 1930 Rescue →</Link>
+              <Link
+                href="/moderate"
+                className="rounded-full border border-ink-900/20 bg-ink-900/10 px-4 py-2 text-xs font-semibold text-ink-900 transition-colors hover:bg-ink-900/20"
+              >
+                Indic Audio / Image / Video Studio
+              </Link>
+            </div>
           </section>
 
           <PagedList
